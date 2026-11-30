@@ -10,3 +10,18 @@ VITE_CLERK_PUBLISHABLE_KEY=pk_test_your_key
 Add to apps/backend/.env:
 CLERK_PUBLISHABLE_KEY=pk_test_your_key
 CLERK_SECRET_KEY=sk_test_your_key
+
+To add an Admin role, log into clerk as the administrator and find the user you want to make into an admin.
+Add this to their public metadata: { role: “admin” }
+
+Next customize the session token by adding the role there: { “role”: “{{user.public_metadata.role}}” } 
+
+Now you can reference this admin role with the following code in the express backend: 
+const auth = getAuth(req);
+auth.sessionClaims.role === "admin"
+
+From react’s front-end we can get this by using useUser(): 
+const { isLoaded, isSignedIn, user } = useUser();
+
+This boolean will ensure the user is an admin that is logged in properly: 
+isLoaded &&isSignedIn === true && user?.publicMetadata.role === "admin"

@@ -5,25 +5,18 @@ import {
 
 import { useMonster } from "../hooks/useMonster";
 import "./MonsterDetailsPage.css";
-import { Show } from "@clerk/react";
+import { useIsAdmin } from "../hooks/useIsAdmin";
 
 export function MonsterDetailsPage() {
+  const isAdmin = useIsAdmin();
   const { id } = useParams();
   const navigate = useNavigate();
 
   const parsedId = Number(id);
 
-  const monsterId =
-    Number.isInteger(parsedId) && parsedId > 0
-      ? parsedId
-      : undefined;
+  const monsterId =  Number.isInteger(parsedId) && parsedId > 0 ? parsedId : undefined;
 
-  const {
-    monster,
-    loading,
-    error,
-    removeMonster,
-  } = useMonster(monsterId);
+  const { monster, loading, error, removeMonster } = useMonster(monsterId);
 
   async function handleRemove() {
     const removed = await removeMonster();
@@ -68,16 +61,7 @@ export function MonsterDetailsPage() {
             "No description provided."}
         </dd>
       </dl>
-      <Show when="signed-in">
-        <button
-          type="button"
-          onClick={() => {
-            void handleRemove();
-          }}
-        >
-          Remove Monster
-        </button>
-      </Show>
+      {isAdmin && ( <button type="button" onClick={() => { void handleRemove(); }}> Remove Monster </button> )}
     </section>
   );
 }

@@ -5,6 +5,7 @@ import {
   validateMonsterId
 } from "../validations/monsterValidation";
 import { requireUser } from "../middleware/requireUser";
+import { requireAdmin } from "../middleware/requireAdmin";
 
 export const monsterRoutes = Router();
 
@@ -35,7 +36,7 @@ monsterRoutes.post(
 
 monsterRoutes.delete(
   "/:id", 
-  requireUser,
+  requireAdmin,
   validateMonsterId,
   monsterController.remove
 );

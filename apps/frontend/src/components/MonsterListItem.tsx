@@ -1,23 +1,15 @@
 import { Link } from "react-router";
 import type { Monster } from "../types/Monster";
-import { useEffect } from "react";
-import { Show } from "@clerk/react";
+import { useIsAdmin } from "../hooks/useIsAdmin";
 
 interface MonsterListItemProps {
   monster: Monster;
   onRemove: (id: number) => Promise<boolean>;
 }
 
-export function MonsterListItem({
-  monster,
-  onRemove,
-}: MonsterListItemProps) {
+export function MonsterListItem({ monster, onRemove }: MonsterListItemProps) {
 
-  // Log a message when the component mounts
-  useEffect(() => {
-    //console.log("MonsterListItem mounted: ", monster.name);
-  }, []);
-  
+  const isAdmin = useIsAdmin();
 
   return (
     <li className="monster-card">
@@ -27,7 +19,7 @@ export function MonsterListItem({
 
       <span> — Level {monster.level}</span>
 
-      <Show when="signed-in">
+      {isAdmin && (
         <button
           type="button"
           onClick={() => {
@@ -36,7 +28,7 @@ export function MonsterListItem({
         >
           Remove
         </button>
-      </Show>
+      )}
 
     </li>
   );
