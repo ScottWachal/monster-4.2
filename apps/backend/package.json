@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-"scripts": {
+  "scripts": {
     "dev": "tsx watch src/server.ts",
     "db:seed": "prisma db seed --config prisma7.config.ts",
     "db:reset": "prisma migrate reset --config prisma7.config.ts",
@@ -13,6 +13,7 @@
     "start": "node dist/server.js"
   },
   "dependencies": {
+    "@clerk/express": "^2.1.99",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@types/node": "^26.6.6",
