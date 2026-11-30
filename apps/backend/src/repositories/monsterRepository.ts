@@ -5,21 +5,24 @@ import type {
 } from "../types/Monster";
 
 export const monsterRepository = {
-  getAll(): Promise<Monster[]> {
-    return prisma.monster.findMany({
-      orderBy: { id: "asc" }
-    });
-  },
+  async getAll(): Promise<Monster[]> {
+      return prisma.monster.findMany({
+        orderBy: { id: "asc" }
+      });
+    },
 
-  getById(id: number): Promise<Monster | null> {
-    return prisma.monster.findUnique({
-      where: { id }
-    });
-  },
+  async getById(id: number): Promise<Monster | null> {
+      return prisma.monster.findUnique({
+        where: { id }
+      });
+    },
 
-  add(input: CreateMonsterInput): Promise<Monster> {
+  async add(input: CreateMonsterInput, userId: string): Promise<Monster> {
     return prisma.monster.create({
-      data: input
+      data: {
+        ...input,
+        createdBy: { connect: { id: userId } }
+      }
     });
   },
 

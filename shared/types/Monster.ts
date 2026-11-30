@@ -4,6 +4,7 @@ export type Monster = {
   hitPoints: number;
   level: number;
   description?: string | null;
+  createdById: string | null;
 };
 
-export type CreateMonsterInput = Omit<Monster, "id">;
+export type CreateMonsterInput = Omit< Monster, "id" | "createdById" >;

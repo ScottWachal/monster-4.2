@@ -12,6 +12,11 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id String @id
+
+  monsters Monster[]
+}
 
 model Monster {
   id          Int     @id @default(autoincrement())
@@ -19,7 +24,11 @@ model Monster {
   hitPoints   Int
   level       Int
   description String?
+
   abilities MonsterAbility[]
+
+  createdById String?
+  createdBy   User?   @relation( fields: [createdById], references: [id] )
 }
 
 model Ability {
@@ -40,6 +49,3 @@ model MonsterAbility {
   @@id([monsterId, abilityId])
 }
 
-model User {
-  id String @id
-}

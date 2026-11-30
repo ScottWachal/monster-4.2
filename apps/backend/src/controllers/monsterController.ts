@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import type { CreateMonsterInput } from "../types/Monster";
 import { monsterService } from "../services/monsterService";
+import { getAuth } from "@clerk/express";
 
 export const monsterController = {
   async getAll(_req: Request, res: Response) {
@@ -22,10 +23,16 @@ export const monsterController = {
   },
 
   async add(req: Request, res: Response) {
-    // Body has already passed validation middleware
-    const monster = await monsterService.add(
-      req.body as CreateMonsterInput
-    );
+    const { userId } = getAuth(req);
+
+    if (!userId) {
+      res.status(401).json({
+        error: "You must be logged in."
+      });
+      return;
+    }
+
+    const monster = await monsterService.add(req.body as CreateMonsterInput, userId );
 
     res.status(201).json(monster);
   },

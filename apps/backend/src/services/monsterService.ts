@@ -1,20 +1,27 @@
 import { monsterRepository } from "../repositories/monsterRepository";
 import type { CreateMonsterInput } from "../types/Monster";
+import { userRepository } from "../repositories/userRepository";
 
 export const monsterService = {
-  getAll() {
+async getAll() {
     return monsterRepository.getAll();
   },
 
-  getById(id: number) {
+async getById(id: number) {
     return monsterRepository.getById(id);
   },
 
-  add(input: CreateMonsterInput) {
-    return monsterRepository.add(input);
+async add(
+    input: CreateMonsterInput, userId: string ) {
+    const user = await userRepository.findOrCreate(userId);
+
+    return monsterRepository.add(
+      input,
+      user.id
+    );
   },
 
-  remove(id: number) {
+async remove(id: number) {
     return monsterRepository.remove(id);
   }
 };
