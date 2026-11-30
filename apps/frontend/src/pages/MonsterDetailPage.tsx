@@ -5,6 +5,7 @@ import {
 
 import { useMonster } from "../hooks/useMonster";
 import "./MonsterDetailsPage.css";
+import { Show } from "@clerk/react";
 
 export function MonsterDetailsPage() {
   const { id } = useParams();
@@ -67,15 +68,16 @@ export function MonsterDetailsPage() {
             "No description provided."}
         </dd>
       </dl>
-
-      <button
-        type="button"
-        onClick={() => {
-          void handleRemove();
-        }}
-      >
-        Remove Monster
-      </button>
+      <Show when="signed-in">
+        <button
+          type="button"
+          onClick={() => {
+            void handleRemove();
+          }}
+        >
+          Remove Monster
+        </button>
+      </Show>
     </section>
   );
 }
