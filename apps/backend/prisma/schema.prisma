@@ -39,3 +39,7 @@ model MonsterAbility {
 
   @@id([monsterId, abilityId])
 }
+
+model User {
+  id String @id
+}
