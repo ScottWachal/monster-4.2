@@ -8,6 +8,7 @@ import type {
 } from "express";
 
 import { monsterRoutes } from "./routes/monsterRoutes";
+import { clerkMiddleware } from "@clerk/express";
 
 const app = express();
 
@@ -18,6 +19,13 @@ if (!frontendUrl) {
 }
 
 app.use(cors({ origin: frontendUrl }));
+
+app.use(
+  clerkMiddleware({
+    authorizedParties: [frontendUrl],
+  })
+);
+
 app.use(express.json());
 
 app.use("/api/monsters", monsterRoutes);

@@ -4,8 +4,10 @@ import type {
   CreateMonsterInput,
   Monster,
 } from "../types/Monster";
+import { useAuth } from "@clerk/react";
 
 export function useMonsters() {
+  const { getToken } = useAuth();
   const [monsters, setMonsters] = useState<Monster[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -45,8 +47,12 @@ export function useMonsters() {
     setError(null);
 
     try {
+      const token = await getToken();
+      if (!token) {
+        throw new Error("You must be logged in.");
+      }
       const monster =
-        await monsterService.addMonster(input);
+        await monsterService.addMonster(input, token);
 
       setMonsters((current) => [
         ...current,
@@ -71,7 +77,11 @@ export function useMonsters() {
     setError(null);
 
     try {
-      await monsterService.removeMonster(id);
+      const token = await getToken();
+      if (!token) {
+        throw new Error("You must be logged in.");
+      }
+      await monsterService.removeMonster(id, token);
 
       setMonsters((current) =>
         current.filter(

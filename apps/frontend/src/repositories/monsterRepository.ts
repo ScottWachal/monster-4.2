@@ -30,11 +30,12 @@ export const monsterRepository = {
     return readJson<Monster>(response);
   },
 
-  async add(input: CreateMonsterInput): Promise<Monster> {
+  async add(input: CreateMonsterInput, token: string): Promise<Monster> {
     const response = await fetch(endpoint, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
       },
       body: JSON.stringify(input)
     });
@@ -42,9 +43,12 @@ export const monsterRepository = {
     return readJson<Monster>(response);
   },
 
-  async remove(id: number): Promise<boolean> {
+  async remove(id: number, token: string): Promise<boolean> {
     const response = await fetch(`${endpoint}/${id}`, {
-      method: "DELETE"
+      method: "DELETE",
+      headers: {
+        "Authorization": `Bearer ${token}`
+      }
     });
 
     if (response.status === 404) return false;

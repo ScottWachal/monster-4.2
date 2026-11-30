@@ -63,7 +63,7 @@ export const monsterService = {
   },
 
   async addMonster(
-    input: CreateMonsterInput,
+    input: CreateMonsterInput, token: string
   ): Promise<Monster> {
     const monsterInput: CreateMonsterInput = {
       ...input,
@@ -74,15 +74,15 @@ export const monsterService = {
 
     validateMonster(monsterInput);
 
-    return monsterRepository.add(monsterInput);
+    return monsterRepository.add(monsterInput, token);
   },
 
-  async removeMonster(id: number): Promise<void> {
+  async removeMonster(id: number, token: string): Promise<void> {
     if (!Number.isInteger(id) || id < 1) {
       throw new Error("Invalid monster ID.");
     }
 
-    const removed = await monsterRepository.remove(id);
+    const removed = await monsterRepository.remove(id, token);
 
     if (!removed) {
       throw new Error("Monster not found.");

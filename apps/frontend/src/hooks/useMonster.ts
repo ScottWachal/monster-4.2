@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { monsterService } from "../services/monsterService";
 import type { Monster } from "../types/Monster";
+import { useAuth } from "@clerk/react";
 
 export function useMonster(
   id: number | undefined,
 ) {
+  const { getToken } = useAuth();
   const [monster, setMonster] =
     useState<Monster | null>(null);
 
@@ -66,7 +68,11 @@ export function useMonster(
     setError(null);
 
     try {
-      await monsterService.removeMonster(monster.id);
+      const token = await getToken();
+      if (!token) {
+        throw new Error("You must be logged in.");
+      }
+      await monsterService.removeMonster(monster.id, token);
       setMonster(null);
 
       return true;
