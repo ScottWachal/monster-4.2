@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import type { Monster } from "../types/Monster";
 import { useEffect } from "react";
+import { Show } from "@clerk/react";
 
 interface MonsterListItemProps {
   monster: Monster;
@@ -26,14 +27,17 @@ export function MonsterListItem({
 
       <span> — Level {monster.level}</span>
 
-      <button
-        type="button"
-        onClick={() => {
-          void onRemove(monster.id);
-        }}
-      >
-        Remove
-      </button>
+      <Show when="signed-in">
+        <button
+          type="button"
+          onClick={() => {
+            void onRemove(monster.id);
+          }}
+        >
+          Remove
+        </button>
+      </Show>
+
     </li>
   );
 }
