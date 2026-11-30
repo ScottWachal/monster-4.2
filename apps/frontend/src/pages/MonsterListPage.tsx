@@ -7,18 +7,18 @@ import {
   SignInButton,
 } from "@clerk/react";
 
-export function MonsterListPage() {
+export function MonsterListPage( { mine = false }: { mine?: boolean } ) {
   const {
     monsters,
     loading,
     error,
     addMonster,
     removeMonster,
-  } = useMonsters();
+  } = useMonsters(mine);
 
   return (
     <section className="monster-page">
-      <h1>Monsters</h1>
+      <h1>{mine ? "My Monsters" : "Monsters"}</h1>
 
       <Show when="signed-in">
         <MonsterForm onAdd={addMonster} />

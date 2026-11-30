@@ -23,5 +23,10 @@ async add(
 
 async remove(id: number) {
     return monsterRepository.remove(id);
-  }
+  },
+  
+async getByCreator(userId: string) {
+  return monsterRepository.getByCreator(userId);
+}
+
 };

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import type { Monster } from "../types/Monster";
 import { MonsterListItem } from "./MonsterListItem";
 
@@ -14,13 +13,6 @@ export function MonsterList({
   if (monsters.length === 0) {
     return <p className="errors">No monsters found.</p>;
   }
-
-  useEffect(() => { 
-      console.log("MonsterList mounted");
-      return () => {
-          console.log("MonsterList unmounted");
-      }
-  }, []);
   
   return (
     <ul className="monster-list">

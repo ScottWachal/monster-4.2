@@ -13,6 +13,13 @@ monsterRoutes.get(
   monsterController.getAll
 );
 
+// This had to be placed before the /:id route because otherwise it would be treated as an id
+monsterRoutes.get(
+  "/mine",
+  requireUser,
+  monsterController.getMine
+);
+
 monsterRoutes.get(
   "/:id",
   validateMonsterId,

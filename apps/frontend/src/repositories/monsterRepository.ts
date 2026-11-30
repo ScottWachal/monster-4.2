@@ -58,5 +58,15 @@ export const monsterRepository = {
     }
 
     return true;
-  }
+  },
+  
+  async getMine(token: string): Promise<Monster[]> {
+    const response = await fetch(`${endpoint}/mine`, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    return readJson<Monster[]>(response);
+  },
 };

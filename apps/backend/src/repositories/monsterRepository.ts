@@ -32,5 +32,13 @@ export const monsterRepository = {
     });
 
     return result.count > 0;
+  },
+
+  async getByCreator(userId: string): Promise<Monster[]> {
+    return prisma.monster.findMany({
+      where: {  createdById: userId },
+      orderBy: { id: "asc" }
+    });
   }
 };
+

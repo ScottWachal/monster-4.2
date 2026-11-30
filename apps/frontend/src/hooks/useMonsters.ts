@@ -6,7 +6,7 @@ import type {
 } from "../types/Monster";
 import { useAuth } from "@clerk/react";
 
-export function useMonsters() {
+export function useMonsters(mine = false) {
   const { getToken } = useAuth();
   const [monsters, setMonsters] = useState<Monster[]>([]);
   const [loading, setLoading] = useState(true);
@@ -16,12 +16,28 @@ export function useMonsters() {
     let ignore = false;
 
     async function loadMonsters() {
+      setLoading(true);
+      setError(null);
+
       try {
-        const monsters =
-          await monsterService.getMonsters();
+        let result: Monster[];
+
+        if (mine) {
+          const token = await getToken();
+
+          if (!token) {
+            throw new Error("You must be logged in.");
+          }
+
+          result =
+            await monsterService.getMyMonsters(token);
+        } else {
+          result =
+            await monsterService.getMonsters();
+        }
 
         if (!ignore) {
-          setMonsters(monsters);
+          setMonsters(result);
         }
       } catch {
         if (!ignore) {
@@ -39,7 +55,7 @@ export function useMonsters() {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [mine, getToken]);
 
   async function addMonster(
     input: CreateMonsterInput,

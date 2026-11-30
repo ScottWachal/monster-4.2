@@ -22,6 +22,7 @@ export function AppLayout() {
         </NavLink>
 
         <Show when="signed-out">
+          
           <SignInButton mode="modal">
             <button>Log In</button>
           </SignInButton>
@@ -32,6 +33,10 @@ export function AppLayout() {
         </Show>
 
         <Show when="signed-in">
+          <NavLink to="/monsters/mine">
+            My Monsters
+          </NavLink>
+
           <UserButton />
         </Show>
       </nav>

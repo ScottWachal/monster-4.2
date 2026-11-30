@@ -88,4 +88,8 @@ export const monsterService = {
       throw new Error("Monster not found.");
     }
   },
+  
+  getMyMonsters(token: string) {
+    return monsterRepository.getMine(token);
+  },
 };
